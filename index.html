@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PreLoved – Branded Preloved Termurah</title>
+  <meta name="description" content="Toko preloved branded: atasan, tas, dan aksesoris. Proyek UAS Praktik E-Commerce.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#shop" aria-label="PreLoved beranda">Pre<span>Loved</span></a>
+  <form class="search" id="searchForm" role="search">
+    <input id="searchInput" type="search" placeholder="Cari Preloved yang diinginkan.." aria-label="Cari produk" autocomplete="off">
+    <button type="submit" aria-label="Cari"><i data-icon="search"></i></button>
+  </form>
+  <a class="cart-btn" href="#cart" aria-label="Keranjang">
+    <i data-icon="cart"></i>
+    <span class="badge" id="cartCount" hidden>0</span>
+  </a>
+</header>
+
+<main>
+  <!-- ============ BERANDA ============ -->
+  <section id="view-shop" class="view container">
+    <div class="hero glass">
+      <div>
+        <h1>Mau tau Preloved<br>paling murah?</h1>
+        <p>Disini dia tempatnya, silahkan cari..</p>
+      </div>
+      <a href="#categories" class="btn btn-primary" id="heroBtn">Lihat Kategori</a>
+    </div>
+
+    <div class="section-head" id="categories">
+      <h2>Lihat Kategori <i data-icon="chevron"></i></h2>
+      <label class="sort">Urutkan
+        <select id="sortSelect">
+          <option value="default">Terbaru</option>
+          <option value="asc">Harga termurah</option>
+          <option value="desc">Harga termahal</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="chips" id="chips" role="tablist" aria-label="Kategori produk">
+      <button class="chip active" data-cat="semua">Semua</button>
+      <button class="chip" data-cat="atasan">Atasan</button>
+      <button class="chip" data-cat="tas">Tas</button>
+      <button class="chip" data-cat="aksesoris">Aksesoris</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <div class="empty" id="shopEmpty" hidden>
+      <p>Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+    </div>
+  </section>
+
+  <!-- ============ KERANJANG ============ -->
+  <section id="view-cart" class="view container" hidden>
+    <h2 class="page-title">Keranjang Saya</h2>
+    <div class="two-col">
+      <div class="card" id="cartList"></div>
+      <aside class="card summary" id="cartSummary"></aside>
+    </div>
+  </section>
+
+  <!-- ============ CHECKOUT ============ -->
+  <section id="view-checkout" class="view container" hidden>
+    <h2 class="page-title">Checkout</h2>
+    <form class="two-col" id="checkoutForm" novalidate>
+      <div class="card">
+        <h3>Data Penerima</h3>
+        <label class="field">Nama lengkap
+          <input name="name" required minlength="3" autocomplete="name" placeholder="Contoh: Siti Aisyah">
+        </label>
+        <label class="field">No. WhatsApp / HP
+          <input name="phone" required inputmode="tel" pattern="[0-9+ \-]{9,16}" autocomplete="tel" placeholder="08xxxxxxxxxx">
+        </label>
+        <label class="field">Alamat lengkap
+          <textarea name="address" required minlength="10" rows="3" autocomplete="street-address" placeholder="Jalan, nomor rumah, kecamatan, kota"></textarea>
+        </label>
+
+        <h3>Pengiriman</h3>
+        <div class="options" id="courierOptions">
+          <label class="option"><input type="radio" name="courier" value="reguler" checked>
+            <span><b>Reguler</b><small>Estimasi 2–3 hari</small></span><em>Rp15.000</em></label>
+          <label class="option"><input type="radio" name="courier" value="express">
+            <span><b>Express</b><small>Estimasi 1 hari</small></span><em>Rp25.000</em></label>
+        </div>
+
+        <h3>Metode Pembayaran</h3>
+        <div class="options">
+          <label class="option"><input type="radio" name="payment" value="Transfer Bank" checked><span><b>Transfer Bank</b></span></label>
+          <label class="option"><input type="radio" name="payment" value="QRIS"><span><b>QRIS</b></span></label>
+          <label class="option"><input type="radio" name="payment" value="E-Wallet"><span><b>E-Wallet</b></span></label>
+          <label class="option"><input type="radio" name="payment" value="COD"><span><b>Bayar di Tempat (COD)</b></span></label>
+        </div>
+        <p class="hint">Ini simulasi untuk tugas kuliah. Tidak ada pembayaran sungguhan yang diproses.</p>
+      </div>
+
+      <aside class="card summary">
+        <h3>Ringkasan Pesanan</h3>
+        <ul class="mini-list" id="checkoutItems"></ul>
+        <div class="rows" id="checkoutTotals"></div>
+        <button class="btn btn-primary block" type="submit" id="payBtn">Bayar Sekarang</button>
+        <a class="btn btn-ghost block" href="#cart">Kembali ke Keranjang</a>
+      </aside>
+    </form>
+  </section>
+
+  <!-- ============ DELIVERY ============ -->
+  <section id="view-delivery" class="view container narrow" hidden>
+    <div class="phone-card" id="deliveryBox"></div>
+  </section>
+
+  <!-- ============ ULASAN ============ -->
+  <section id="view-review" class="view container narrow" hidden>
+    <div class="phone-card">
+      <span class="tag">Ulasan</span>
+      <div class="track static"><i data-icon="message"></i></div>
+      <h3 class="center">Isi ulasan anda</h3>
+      <p class="center muted">Terimakasih sudah berbelanja dikami. Silahkan beri ulasan sepuasnya.</p>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Beri bintang"></div>
+      <textarea id="reviewText" rows="4" placeholder="Tulis ulasan Anda di sini.." aria-label="Ulasan"></textarea>
+      <button class="btn btn-primary block" id="finishBtn">Selesai</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="productDialog" aria-label="Detail produk"></dialog>
+<div id="toasts" aria-live="polite"></div>
+
+<footer class="footer">
+  <p>PreLoved – proyek UAS Praktik E-Commerce. Untuk seluruh Transaksi adalah contoh (simulasi).</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
