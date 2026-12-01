@@ -338,6 +338,7 @@ function submitCheckout(e) {
       status: 'shipping', deliverAt: Date.now() + DELIVERY_MS
     };
     saveOrder();
+        if (window.DB) window.DB.saveOrder(state.order).catch(e => console.warn('Gagal simpan order', e));
     state.cart = []; saveCart(); updateBadge();
     form.reset();
     btn.disabled = false; btn.textContent = 'Bayar Sekarang';
@@ -402,6 +403,7 @@ function finishReview() {
   const reviews = store.get('reviews', []);
   reviews.push({ order: state.order.id, rating, text, at: new Date().toISOString() });
   store.set('reviews', reviews);
+    if (window.DB) window.DB.saveReview({ order: state.order.id, rating, text }).catch(e => console.warn('Gagal simpan ulasan', e));
   toast('Terimakasih atas ulasan Anda!');
   clearTimeout(deliveryTimer);
   state.order = null; saveOrder();
@@ -428,6 +430,20 @@ function route() {
   if (v === 'delivery') renderDelivery();
   if (v === 'review') renderStars();
   window.scrollTo(0, 0);
+}
+
+async function loadRemoteProducts() {
+  if (!window.DB) return;
+  try {
+    const remote = await window.DB.loadProducts();
+    if (!remote.length) return;
+    PRODUCTS.splice(0, PRODUCTS.length, ...remote);
+    state.cart = state.cart.filter(l => byId(l.id));
+    saveCart(); updateBadge(); renderProducts();
+    if (['cart', 'checkout', 'delivery'].includes(currentView())) route();
+  } catch (e) {
+    console.warn('Firestore tidak terbaca, memakai data lokal:', e);
+  }
 }
 
 /* ---------- Init ---------- */
@@ -471,5 +487,6 @@ function init() {
 
   scheduleDelivery();
   route();
+    loadRemoteProducts();
 }
 document.addEventListener('DOMContentLoaded', init);
